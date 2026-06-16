@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yashank Mathur</title>
+  
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' fill='none'><rect width='32' height='32' rx='8' fill='%23181715'/><line x1='7' y1='7' x2='16' y2='17' stroke='url(%23grad)' stroke-width='3' stroke-linecap='round'/><line x1='25' y1='7' x2='16' y2='17' stroke='url(%23grad)' stroke-width='3' stroke-linecap='round'/><line x1='16' y1='17' x2='16' y2='26' stroke='url(%23grad)' stroke-width='3' stroke-linecap='round'/><defs><linearGradient id='grad' x1='7' y1='7' x2='25' y2='26' gradientUnits='userSpaceOnUse'><stop offset='0%25' stop-color='%23D96C4A'/><stop offset='100%25' stop-color='%23A8492D'/></linearGradient></defs></svg>">
+  <link rel="alternate icon" href="./favicon.ico">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bruno+Ace+SC&family=JetBrains+Mono:wght@400;500&family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            background: '#181715',
+            surface: '#22201E',
+            primary: '#EBE9E0',
+            secondary: '#A3A09A',
+            muted: '#7A7771',
+            accent: '#D96C4A',
+            accentHover: '#E87D5D',
+          },
+          fontFamily: {
+            bruno: ['"Bruno Ace SC"', 'sans-serif'],
+            outfit: ['Outfit', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body { background-color: #181715; color: #EBE9E0; }
+    
+    /* Change 2: Future Mode pulse animation */
+    @keyframes pulse-border {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 108, 74, 0.3); }
+      50%      { box-shadow: 0 0 0 6px rgba(217, 108, 74, 0); }
+    }
+    .nav-exit-btn { animation: pulse-border 2s ease-in-out infinite; }
+
+    /* Tooltip logic */
+    .group:hover .custom-tooltip { opacity: 1; transform: translateY(0) translateX(-50%); }
+    
+    /* Hide scrollbar for clean UI */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #181715; }
+    ::-webkit-scrollbar-thumb { background: #22201E; border-radius: 4px; }
+    ::-webkit-scrollbar-thumb:hover { background: #A3A09A; }
+  </style>
+</head>
+<body class="font-outfit antialiased selection:bg-accent selection:text-white pb-20">
+
+  <nav class="fixed top-0 w-full p-6 flex justify-end z-50 mix-blend-difference">
+    <button id="futureToggleBtn" class="font-mono text-[13px] text-muted opacity-45 hover:text-accent hover:opacity-100 transition-all duration-200">
+      2028
+    </button>
+  </nav>
+
+  <div id="futureOverlay" class="fixed inset-0 bg-background z-40 hidden flex-col items-center justify-center p-8 text-center">
+    <p class="font-outfit text-primary text-xl max-w-2xl mb-4 opacity-0 transition-opacity duration-1000" id="fm-line-1">I hope you stayed curious and kept choosing the harder path.</p>
+    <p class="font-outfit text-primary text-xl max-w-2xl mb-4 opacity-0 transition-opacity duration-1000 delay-500" id="fm-line-2">I hope you shipped something that millions of people use every day and never think about because it just works.</p>
+    <p class="font-outfit text-primary text-xl max-w-2xl opacity-0 transition-opacity duration-1000 delay-1000" id="fm-line-3">And if things did not go as planned, I hope you started again.</p>
+  </div>
+
+  <main class="max-w-6xl mx-auto px-6 pt-32">
+    
+    <section class="flex flex-col items-center pt-16 pb-16">
+      <h1 class="font-bruno text-4xl md:text-6xl text-center tracking-wider text-primary">BUILT TO EVOLVE</h1>
+      <p class="font-mono text-secondary mt-6">Bachelor of Design · DTU · 2019 to 2023</p>
+
+      <div class="flex flex-row justify-center flex-wrap gap-[clamp(28px,4vw,56px)] mt-[36px] mb-[64px]">
+        
+        <div class="relative group flex items-center justify-center w-10 h-10">
+          <div class="overflow-hidden bg-transparent">
+            <img src="./logos/cult-logo.png" alt="Cult.fit logo" class="w-10 h-10 object-contain opacity-40 group-hover:opacity-100 transition-opacity duration-200" style="filter: grayscale(1) brightness(8)">
+          </div>
+          <div class="custom-tooltip absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 bg-surface border border-[rgba(217,108,74,0.2)] rounded-lg px-3 py-2 whitespace-nowrap pointer-events-none opacity-0 translate-y-1 transition-all duration-200 z-20">
+            <p class="font-outfit text-[13px] font-semibold text-primary leading-tight">Cult.fit</p>
+            <p class="font-mono text-[11px] text-accent mt-0.5">Intern · 2021</p>
+          </div>
+        </div>
+
+        <div class="relative group flex items-center justify-center w-10 h-10">
+          <div class="overflow-hidden bg-transparent">
+            <img src="./logos/ambrane-logo.png" alt="Ambrane logo" class="w-10 h-10 object-contain opacity-40 group-hover:opacity-100 transition-opacity duration-200" style="mix-blend-mode: screen">
+          </div>
+          <div class="custom-tooltip absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 bg-surface border border-[rgba(217,108,74,0.2)] rounded-lg px-3 py-2 whitespace-nowrap pointer-events-none opacity-0 translate-y-1 transition-all duration-200 z-20">
+            <p class="font-outfit text-[13px] font-semibold text-primary leading-tight">Ambrane</p>
+            <p class="font-mono text-[11px] text-accent mt-0.5">Intern · 2023</p>
+          </div>
+        </div>
+
+        <div class="relative group flex items-center justify-center w-10 h-10">
+          <div class="overflow-hidden bg-transparent">
+            <img src="./logos/xyz-logo.png" alt="XYZ Designs logo" class="w-10 h-10 object-contain opacity-40 group-hover:opacity-100 transition-opacity duration-200" style="mix-blend-mode: screen">
+          </div>
+          <div class="custom-tooltip absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 bg-surface border border-[rgba(217,108,74,0.2)] rounded-lg px-3 py-2 whitespace-nowrap pointer-events-none opacity-0 translate-y-1 transition-all duration-200 z-20">
+            <p class="font-outfit text-[13px] font-semibold text-primary leading-tight">XYZ Designs</p>
+            <p class="font-mono text-[11px] text-accent mt-0.5">Intern · 2023</p>
+          </div>
+        </div>
+
+        <div class="relative group flex items-center justify-center w-10 h-10">
+          <div class="overflow-hidden bg-transparent">
+            <img src="./logos/noise-logo.png" alt="Noise logo" class="w-10 h-10 object-contain opacity-40 group-hover:opacity-100 transition-opacity duration-200" style="mix-blend-mode: screen">
+          </div>
+          <div class="custom-tooltip absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 bg-surface border border-[rgba(217,108,74,0.2)] rounded-lg px-3 py-2 whitespace-nowrap pointer-events-none opacity-0 translate-y-1 transition-all duration-200 z-20">
+            <p class="font-outfit text-[13px] font-semibold text-primary leading-tight">Noise</p>
+            <p class="font-mono text-[11px] text-accent mt-0.5">Freelancer · 2024</p>
+          </div>
+        </div>
+
+        <div class="relative group flex items-center justify-center w-10 h-10">
+          <div class="overflow-hidden bg-transparent">
+            <img src="./logos/karban-logo.png" alt="Karban logo" class="w-10 h-10 object-contain opacity-40 group-hover:opacity-100 transition-opacity duration-200" style="mix-blend-mode: screen">
+          </div>
+          <div class="custom-tooltip absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 bg-surface border border-[rgba(217,108,74,0.2)] rounded-lg px-3 py-2 whitespace-nowrap pointer-events-none opacity-0 translate-y-1 transition-all duration-200 z-20">
+            <p class="font-outfit text-[13px] font-semibold text-primary leading-tight">Karban</p>
+            <p class="font-mono text-[11px] text-accent mt-0.5">Product Designer · 2025</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-surface my-12">
+
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-16 py-16 items-center">
+      <div>
+        <h2 class="font-outfit text-3xl font-bold text-primary mb-6">Origins</h2>
+        <div class="space-y-4">
+          <p class="font-outfit text-secondary leading-relaxed">I grew up in Jodhpur, Rajasthan. The kind of city where you can see a 600 year old fort from your bedroom window. After a while you stop noticing it. Until someone visits from somewhere else and goes completely quiet. That stuck with me.</p>
+          <p class="font-outfit text-secondary leading-relaxed">I have always been curious. I wanted to know how things work, why people make certain choices, and how design can quietly change the way someone feels about something.</p>
+          <p class="font-outfit text-secondary leading-relaxed">That curiosity took me away from home. To design school, to startups, to some failures, to a lot of rebuilding. And now to XIMB.</p>
+          <p class="font-outfit text-secondary leading-relaxed">This is what that journey looked like.</p>
+        </div>
+      </div>
+      
+      <div class="flex flex-col items-center">
+        <div class="flex justify-center mb-7 w-48 h-48 rounded-full overflow-hidden border-2 border-surface">
+          <img src="./photos/portrait.jpg" alt="Yashank Mathur" class="w-full h-full object-cover">
+        </div>
+        
+        <div class="w-full flex justify-center relative max-w-[400px]">
+          <svg viewBox="0 0 600 240" class="w-full h-auto stroke-surface" fill="none">
+            <path d="M 60 130 C 120 40, 150 48, 190 48 C 220 48, 150 178, 168 178 C 220 178, 280 168, 335 168 C 390 168, 430 118, 462 118 C 480 118, 450 180, 435 200" stroke-width="2" stroke-dasharray="6 6"/>
+          </svg>
+          
+          <div class="absolute w-full h-full inset-0">
+            <div class="absolute group" style="left: 10%; top: 54.2%;">
+              <div class="w-3 h-3 bg-secondary rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+              <span class="absolute whitespace-nowrap font-mono text-[11px] text-secondary uppercase tracking-wider" style="left: 50%; bottom: -22px; transform: translateX(-50%)">Jodhpur</span>
+              <div class="custom-tooltip absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 bg-surface p-3 rounded-lg w-[220px] opacity-0 pointer-events-none transition-all z-10">
+                <span class="font-mono text-[11px] text-accent uppercase tracking-wider">1999 to 2019 · Hometown</span>
+                <p class="font-outfit text-[13px] text-primary mt-1.5 leading-snug">Where it all started. I grew up here, got curious about everything, and started looking for stories in ordinary things.</p>
+              </div>
+            </div>
+            
+            <div class="absolute group" style="left: 31.7%; top: 20%;">
+              <div class="w-3 h-3 bg-secondary rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+              <span class="absolute whitespace-nowrap font-mono text-[11px] text-secondary uppercase tracking-wider" style="left: 50%; top: -22px; transform: translateX(-50%)">Delhi</span>
+              <div class="custom-tooltip absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 bg-surface p-3 rounded-lg w-[220px] opacity-0 pointer-events-none transition-all z-10">
+                <span class="font-mono text-[11px] text-accent uppercase tracking-wider">2019 to 2023 · B.Des DTU</span>
+                <p class="font-outfit text-[13px] text-primary mt-1.5 leading-snug">Where I learned to think like a designer. Watch first, then solve. People before pixels.</p>
+              </div>
+            </div>
+
+            <div class="absolute group" style="left: 28%; top: 74.2%;">
+              <div class="w-3 h-3 bg-secondary rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+              <span class="absolute whitespace-nowrap font-mono text-[11px] text-secondary uppercase tracking-wider" style="left: 50%; bottom: -22px; transform: translateX(-50%)">Jaipur</span>
+              <div class="custom-tooltip absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 bg-surface p-3 rounded-lg w-[220px] opacity-0 pointer-events-none transition-all z-10">
+                <span class="font-mono text-[11px] text-accent uppercase tracking-wider">2024 to 2025 · Karban</span>
+                <p class="font-outfit text-[13px] text-primary mt-1.5 leading-snug">Where work got real. First time my decisions actually affected real people.</p>
+              </div>
+            </div>
+
+            <div class="absolute group" style="left: 55.8%; top: 70%;">
+              <div class="w-3 h-3 bg-secondary rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+              <span class="absolute whitespace-nowrap font-mono text-[11px] text-secondary uppercase tracking-wider" style="left: 50%; bottom: -22px; transform: translateX(-50%)">Ranchi</span>
+              <div class="custom-tooltip absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 bg-surface p-3 rounded-lg w-[220px] opacity-0 pointer-events-none transition-all z-10">
+                <span class="font-mono text-[11px] text-accent uppercase tracking-wider">2025 · Pivot</span>
+                <p class="font-outfit text-[13px] text-primary mt-1.5 leading-snug">Where I slowed down, gave up comfort on purpose, and got ready for what came next.</p>
+              </div>
+            </div>
+
+            <div class="absolute group" style="left: 77%; top: 49.2%;">
+              <div class="w-3 h-3 bg-secondary rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+              <span class="absolute whitespace-nowrap font-mono text-[11px] text-secondary uppercase tracking-wider" style="left: 50%; bottom: -22px; transform: translateX(-50%)">Kolkata</span>
+              <div class="custom-tooltip absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 bg-surface p-3 rounded-lg w-[220px] opacity-0 pointer-events-none transition-all z-10">
+                <span class="font-mono text-[11px] text-accent uppercase tracking-wider">2026 · Transition</span>
+                <p class="font-outfit text-[13px] text-primary mt-1.5 leading-snug">Where I learned that waiting and preparing look the same from the outside but feel very different.</p>
+              </div>
+            </div>
+
+            <div class="absolute group" style="left: 72.5%; top: 83.3%;">
+              <div class="w-3 h-3 bg-secondary rounded-full -translate-x-1/2 -translate-y-1/2"></div>
+              <span class="absolute whitespace-nowrap font-mono text-[11px] text-secondary uppercase tracking-wider" style="left: 50%; bottom: -22px; transform: translateX(-50%)">Bhubaneswar</span>
+              <div class="custom-tooltip absolute bottom-[calc(100%+10px)] left-1/2 -translate-x-1/2 bg-surface p-3 rounded-lg w-[220px] opacity-0 pointer-events-none transition-all z-10">
+                <span class="font-mono text-[11px] text-accent uppercase tracking-wider">2026 to 2028 · MBA XIMB</span>
+                <p class="font-outfit text-[13px] text-primary mt-1.5 leading-snug">Where the next version of me begins. Less about designing things, more about deciding why they should exist.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-surface my-12">
+
+    <section class="grid grid-cols-1 lg:grid-cols-2 gap-16 py-24">
+      <div class="flex flex-col">
+        <span class="font-mono text-[11px] text-accent uppercase tracking-wider mb-4">SELECTED WORK</span>
+        <h2 class="font-outfit text-4xl font-bold text-primary mb-4 flex items-center gap-3">
+          Karban Airzone
+          <img src="./logos/karban-logo.png" alt="Karban" width="24" height="24" style="mix-blend-mode: screen;">
+        </h2>
+        <p class="font-outfit text-secondary text-lg mb-8 leading-relaxed">
+          A ceiling mounted smart airflow system combining a fan, air purifier and light. I led the end to end product experience for its second version.
+        </p>
+
+        <div class="grid grid-cols-2 gap-6 mb-12">
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-[11px] text-muted">Role</span>
+            <span class="font-outfit text-[13px] text-secondary">Lead Designer</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-[11px] text-muted">Product</span>
+            <span class="font-outfit text-[13px] text-secondary">App UI and Remote</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-[11px] text-muted">Timeline</span>
+            <span class="font-outfit text-[13px] text-secondary">9 months</span>
+          </div>
+          <div class="flex flex-col gap-1">
+            <span class="font-mono text-[11px] text-muted">Domain</span>
+            <span class="font-outfit text-[13px] text-secondary">Hardware and Software</span>
+          </div>
+        </div>
+
+        <h3 class="font-outfit text-xl font-semibold text-primary mb-3">The problem</h3>
+        <p class="font-outfit text-secondary leading-relaxed">
+          Karban's first version crossed 1 crore in revenue and raised 8.93 crore in early stage funding. For version two, the brief was to redesign the full user experience. The hardware worked, but most users only used it as a regular fan. The air purification, the light, all the other features went completely unnoticed.
+        </p>
+
+        <h3 class="font-outfit text-xl font-semibold text-primary mt-6 mb-4">What the research showed</h3>
+        <div class="flex gap-6 mt-4 mb-4">
+          <div class="flex flex-col">
+            <span class="font-outfit font-bold text-[22px] text-accent">57</span>
+            <span class="font-mono text-[11px] text-muted whitespace-pre-line">responses
+(survey)</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-outfit font-bold text-[22px] text-accent">31</span>
+            <span class="font-mono text-[11px] text-muted whitespace-pre-line">reviews
+(product)</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-outfit font-bold text-[22px] text-accent">200+</span>
+            <span class="font-mono text-[11px] text-muted whitespace-pre-line">calls
+(support)</span>
+          </div>
+        </div>
+        <p class="font-outfit text-secondary leading-relaxed mt-4">
+          Three problems kept coming up. Users had no way to know if the air purifier was actually working. There was nothing interactive to engage with, so the remote just sat in a drawer. And when anything went wrong, people called support because the product did not explain itself.
+        </p>
+
+        <h3 class="font-outfit text-xl font-semibold text-primary mt-6 mb-4">Three things to fix</h3>
+        <ul class="flex flex-col gap-3">
+          <li class="flex gap-3 items-start">
+            <span class="font-mono text-[12px] text-accent mt-1">01</span>
+            <span class="font-outfit text-[14px] text-secondary">Making AQI visible without adding clutter</span>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="font-mono text-[12px] text-accent mt-1">02</span>
+            <span class="font-outfit text-[14px] text-secondary">Giving users a reason to interact with the device</span>
+          </li>
+          <li class="flex gap-3 items-start">
+            <span class="font-mono text-[12px] text-accent mt-1">03</span>
+            <span class="font-outfit text-[14px] text-secondary">Letting the product communicate on its own</span>
+          </li>
+        </ul>
+
+        <h3 class="font-outfit text-xl font-semibold text-primary mt-6 mb-3">What we shipped</h3>
+        <p class="font-outfit text-secondary leading-relaxed">
+          A redesigned app and remote for version two. The app shows real time air quality, gives users precise control over each device feature, and sends proactive notifications so they never have to wonder what is happening. The remote got clearer labelling, better hierarchy, and actually gives feedback about device status. I also worked with engineering to keep cloud costs in check and collaborated with marketing to reposition the product as a smart airflow system rather than a premium fan.
+        </p>
+      </div>
+
+      <div class="flex flex-col items-center justify-center relative w-full h-[500px]">
+        <div id="carouselRegion" class="relative px-8 w-full h-[419px] flex items-center justify-center focus:outline-none" tabindex="0" role="region" aria-label="App screenshot carousel">
+          
+          <button id="prevBtn" aria-label="Previous screenshot" class="absolute left-0 top-1/2 -translate-y-1/2 -translate-x-1/2 w-10 h-10 rounded-full flex items-center justify-center bg-[rgba(34,32,30,0.9)] border border-[rgba(255,255,255,0.1)] text-[#B4B4BF] hover:border-[rgba(217,108,74,0.5)] hover:text-accent transition-all duration-200 z-20 backdrop-blur-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          
+          <div class="relative w-full h-full flex items-center justify-center perspective-1000">
+            <img id="screenLeft" src="./work/controls.png" alt="Karban device controls screen" width="1260" height="2576" class="absolute w-[160px] h-[327px] md:w-[205px] md:h-[419px] object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] z-0 scale-90 opacity-50 -translate-x-[60%]" draggable="false" style="filter: drop-shadow(0 40px 40px rgba(0,0,0,0.6));">
+            
+            <img id="screenCenter" src="./work/dash.png" alt="Karban dashboard screen" width="1260" height="2576" class="absolute w-[160px] h-[327px] md:w-[205px] md:h-[419px] object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] z-10 scale-100 opacity-100 translate-x-0 hover:-translate-y-[10px] hover:scale-105" draggable="false" style="filter: drop-shadow(0 40px 40px rgba(0,0,0,0.6));">
+            
+            <img id="screenRight" src="./work/aqi.png" alt="Karban AQI trends screen" width="1260" height="2576" class="absolute w-[160px] h-[327px] md:w-[205px] md:h-[419px] object-cover transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] z-0 scale-90 opacity-50 translate-x-[60%]" draggable="false" style="filter: drop-shadow(0 40px 40px rgba(0,0,0,0.6));">
+          </div>
+
+          <button id="nextBtn" aria-label="Next screenshot" class="absolute right-0 top-1/2 -translate-y-1/2 translate-x-1/2 w-10 h-10 rounded-full flex items-center justify-center bg-[rgba(34,32,30,0.9)] border border-[rgba(255,255,255,0.1)] text-[#B4B4BF] hover:border-[rgba(217,108,74,0.5)] hover:text-accent transition-all duration-200 z-20 backdrop-blur-sm">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+          </button>
+        </div>
+
+        <div class="flex justify-center gap-2 mt-6">
+          <button class="dot-indicator h-1.5 rounded-full transition-all duration-200 bg-accent w-4" aria-label="Go to screen 1" data-index="0"></button>
+          <button class="dot-indicator h-1.5 rounded-full transition-all duration-200 bg-[rgba(255,255,255,0.2)] hover:bg-[rgba(255,255,255,0.4)] w-1.5" aria-label="Go to screen 2" data-index="1"></button>
+          <button class="dot-indicator h-1.5 rounded-full transition-all duration-200 bg-[rgba(255,255,255,0.2)] hover:bg-[rgba(255,255,255,0.4)] w-1.5" aria-label="Go to screen 3" data-index="2"></button>
+        </div>
+      </div>
+    </section>
+
+    <hr class="border-surface my-12">
+
+    <section class="py-16">
+      <h2 class="font-outfit text-3xl font-bold text-primary mb-16 text-center">Evolution</h2>
+      
+      <div class="grid grid-cols-12 gap-6 text-sm text-muted font-mono uppercase tracking-widest mb-10">
+        <div class="col-span-2 text-right pr-6 hidden md:block">YEAR</div>
+        <div class="col-span-12 md:col-span-6">CAREER</div>
+        <div class="col-span-12 md:col-span-4">FITNESS</div>
+      </div>
+
+      <div class="space-y-0">
+        <div class="grid grid-cols-12 gap-6 items-start border-l border-surface md:border-none pl-6 md:pl-0 relative mb-10 md:mb-14">
+          <div class="absolute w-3 h-3 bg-surface rounded-full -left-[6.5px] top-1.5 md:hidden"></div>
+          <div class="col-span-2 text-right pr-6 font-mono text-xl text-primary hidden md:block">2019</div>
+          <div class="col-span-12 md:col-span-6 bg-surface p-6 rounded-xl border border-transparent hover:border-surface transition">
+            <h4 class="font-outfit font-semibold text-primary text-lg mb-2">Industrial Design, DTU</h4>
+            <p class="font-outfit text-secondary leading-relaxed">Started learning to look before I solved. The big takeaway from those early years was that most design problems are really people problems in disguise.</p>
+          </div>
+          <div class="col-span-12 md:col-span-4 bg-surface p-6 rounded-xl border border-transparent hover:border-surface transition">
+            <h4 class="font-mono text-accent mb-2">59 kg</h4>
+            <p class="font-outfit text-secondary leading-relaxed">Skinny college kid. Not athletic at all.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 items-start border-l border-surface md:border-none pl-6 md:pl-0 relative mb-10 md:mb-14">
+          <div class="absolute w-3 h-3 bg-surface rounded-full -left-[6.5px] top-1.5 md:hidden"></div>
+          <div class="col-span-2 text-right pr-6 font-mono text-xl text-primary hidden md:block">2023</div>
+          <div class="col-span-12 md:col-span-6 bg-surface p-6 rounded-xl border border-transparent hover:border-surface transition">
+            <h4 class="font-outfit font-semibold text-primary text-lg mb-2">Cult.fit · Noise · Ambrane</h4>
+            <p class="font-outfit text-secondary leading-relaxed">Interned and freelanced with multiple brands. I spent a lot of time creating 3D visuals of products that did not physically exist yet, helping people see and feel something before it was real.</p>
+          </div>
+          <div class="col-span-12 md:col-span-4 bg-surface p-6 rounded-xl border border-transparent hover:border-surface transition">
+            <h4 class="font-mono text-accent mb-2">62 kg</h4>
+            <p class="font-outfit text-secondary leading-relaxed">First time I walked into a gym. Started figuring out what consistency actually means.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 items-start border-l border-surface md:border-none pl-6 md:pl-0 relative mb-10 md:mb-14">
+          <div class="absolute w-3 h-3 bg-surface rounded-full -left-[6.5px] top-1.5 md:hidden"></div>
+          <div class="col-span-2 text-right pr-6 font-mono text-xl text-primary hidden md:block">2024</div>
+          <div class="col-span-12 md:col-span-6 bg-surface p-6 rounded-xl border border-transparent hover:border-surface transition">
+            <h4 class="font-outfit font-semibold text-primary text-lg mb-2">Karban</h4>
+            <p class="font-outfit text-secondary leading-relaxed">Led the whole product myself. Designed the physical hardware, the app, the website, and all the marketing. One week I found myself rebuilding the product roadmap in Figma just because I wanted to understand the decisions being made. Nobody asked me to. That week changed what I thought my job was.</p>
+          </div>
+          <div class="col-span-12 md:col-span-4 bg-surface p-6 rounded-xl border border-transparent hover:border-surface transition">
+            <h4 class="font-mono text-accent mb-2">77 kg</h4>
+            <p class="font-outfit text-secondary leading-relaxed">Strongest I have ever been. Best shape of my life.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 items-start border-l border-surface md:border-none pl-6 md:pl-0 relative mb-10 md:mb-14">
+          <div class="absolute w-3 h-3 bg-surface rounded-full -left-[6.5px] top-1.5 md:hidden"></div>
+          <div class="col-span-2 text-right pr-6 font-mono text-xl text-primary hidden md:block">2025</div>
+          <div class="col-span-12 md:col-span-6 bg-surface p-6 rounded-xl border border-transparent hover:border-surface transition">
+            <h4 class="font-outfit font-semibold text-primary text-lg mb-2">A Year of Reflection</h4>
+            <p class="font-outfit text-secondary leading-relaxed">I realised I liked making decisions more than executing them. I liked navigating unclear problems more than defined ones. Started preparing for CAT. Chose the uncertain path on purpose.</p>
+          </div>
+          <div class="col-span-12 md:col-span-4 bg-surface p-6 rounded-xl border border-transparent hover:border-surface transition">
+            <h4 class="font-mono text-accent mb-2">89 kg</h4>
+            <p class="font-outfit text-secondary leading-relaxed">Stress, bad habits, lost momentum. The number was just a reflection of everything else falling apart.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-12 gap-6 items-start border-l border-surface md:border-none pl-6 md:pl-0 relative mb-10 md:mb-14">
+          <div class="absolute w-3 h-3 bg-surface rounded-full -left-[6.5px] top-1.5 md:hidden"></div>
+          <div class="col-span-2 text-right pr-6 font-mono text-xl text-primary hidden md:block">2026</div>
+          <div class="col-span-12 md:col-span-6 bg-surface p-6 rounded-xl border border-transparent hover:border-surface transition">
+            <h4 class="font-outfit font-semibold text-primary text-lg mb-2">XIMB</h4>
+            <p class="font-outfit text-secondary leading-relaxed">Moving from designing products to understanding what drives the decisions behind them. Design was always the entry point, not the destination.</p>
+          </div>
+          <div class="col-span-12 md:col-span-4 bg-surface p-6 rounded-xl border border-transparent hover:border-surface transition">
+            <h4 class="font-mono text-accent mb-2">82 kg</h4>
+            <p class="font-outfit text-secondary leading-relaxed">Getting back on track. Not because I had to. Because I wanted to.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-16 text-center max-w-2xl mx-auto">
+        <p class="font-outfit text-secondary italic mb-6">The year that teaches you the most is rarely the year everything goes right.</p>
+        <blockquote class="font-outfit text-2xl text-primary font-medium leading-relaxed">
+          <p>Growth is not linear.</p><br>
+          <p>Products change.<br>Careers change.<br>People change.</p><br>
+          <p>The only thing that matters is being willing to start over.</p>
+        </blockquote>
+      </div>
+    </section>
+
+    <footer class="mt-24 flex flex-col md:flex-row justify-between items-center py-8 border-t border-surface">
+      <div class="text-center md:text-left mb-6 md:mb-0">
+        <p class="font-mono text-[13px] text-muted">Yashank Mathur</p>
+        <p class="font-mono text-[12px] text-muted opacity-60 mt-1">XIMB · 2026 to 2028</p>
+      </div>
+      
+      <div class="flex flex-col items-center md:items-end">
+        <p class="font-outfit text-[14px] text-secondary mb-2">Built with curiosity. Deployed with intent.</p>
+        <a href="https://www.linkedin.com/in/yashank-mathur/" target="_blank" rel="noopener noreferrer" class="font-mono text-[13px] text-accent hover:text-accentHover transition">
+          linkedin.com/in/yashank-mathur
+        </a>
+      </div>
+    </footer>
+
+  </main>
+
+  <script>
+    // --- Future Mode Logic ---
+    let futureMode = false;
+    const btn = document.getElementById('futureToggleBtn');
+    const overlay = document.getElementById('futureOverlay');
+    const l1 = document.getElementById('fm-line-1');
+    const l2 = document.getElementById('fm-line-2');
+    const l3 = document.getElementById('fm-line-3');
+
+    btn.addEventListener('click', () => {
+      futureMode = !futureMode;
+      if(futureMode) {
+        // Active state classes
+        btn.className = "nav-exit-btn font-mono text-[13px] px-4 py-1.5 rounded-md border border-accent text-accent bg-[rgba(217,108,74,0.12)] hover:bg-[rgba(217,108,74,0.22)] transition-all duration-200 font-medium";
+        btn.innerText = "← 2026";
+        
+        overlay.classList.remove('hidden');
+        overlay.classList.add('flex');
+        setTimeout(() => l1.classList.remove('opacity-0'), 100);
+        setTimeout(() => l2.classList.remove('opacity-0'), 1000);
+        setTimeout(() => l3.classList.remove('opacity-0'), 2000);
+      } else {
+        // Inactive state classes
+        btn.className = "font-mono text-[13px] text-muted opacity-45 hover:text-accent hover:opacity-100 transition-all duration-200";
+        btn.innerText = "2028";
+        
+        l1.classList.add('opacity-0');
+        l2.classList.add('opacity-0');
+        l3.classList.add('opacity-0');
+        setTimeout(() => {
+          overlay.classList.remove('flex');
+          overlay.classList.add('hidden');
+        }, 500);
+      }
+    });
+
+    // --- Carousel Logic ---
+    const screens = ['./work/dash.png', './work/aqi.png', './work/controls.png'];
+    const screenAlts = ['Karban dashboard screen', 'Karban AQI trends screen', 'Karban device controls screen'];
+    let activeIndex = 0;
+    const total = screens.length;
+
+    const elLeft = document.getElementById('screenLeft');
+    const elCenter = document.getElementById('screenCenter');
+    const elRight = document.getElementById('screenRight');
+    const dots = document.querySelectorAll('.dot-indicator');
+
+    function updateCarousel() {
+      const idxLeft = (activeIndex - 1 + total) % total;
+      const idxRight = (activeIndex + 1) % total;
+
+      // Update sources
+      elLeft.src = screens[idxLeft];
+      elLeft.alt = screenAlts[idxLeft];
+      
+      elCenter.src = screens[activeIndex];
+      elCenter.alt = screenAlts[activeIndex];
+      
+      elRight.src = screens[idxRight];
+      elRight.alt = screenAlts[idxRight];
+
+      // Reset hover animation triggers hack to force DOM reflow
+      elCenter.style.transform = 'none';
+      setTimeout(() => elCenter.style.transform = '', 10);
+
+      // Update dots
+      dots.forEach((dot, idx) => {
+        if(idx === activeIndex) {
+          dot.className = "dot-indicator h-1.5 rounded-full transition-all duration-200 bg-accent w-4";
+        } else {
+          dot.className = "dot-indicator h-1.5 rounded-full transition-all duration-200 bg-[rgba(255,255,255,0.2)] hover:bg-[rgba(255,255,255,0.4)] w-1.5";
+        }
+      });
+    }
+
+    const prev = () => { activeIndex = (activeIndex - 1 + total) % total; updateCarousel(); };
+    const next = () => { activeIndex = (activeIndex + 1) % total; updateCarousel(); };
+
+    document.getElementById('prevBtn').addEventListener('click', prev);
+    document.getElementById('nextBtn').addEventListener('click', next);
+    
+    dots.forEach((dot, idx) => {
+      dot.addEventListener('click', () => { activeIndex = idx; updateCarousel(); });
+    });
+
+    // Keyboard & Swipe Events
+    const region = document.getElementById('carouselRegion');
+    region.addEventListener('keydown', (e) => {
+      if(e.key === 'ArrowLeft') prev();
+      if(e.key === 'ArrowRight') next();
+    });
+
+    let touchStartX = 0;
+    region.addEventListener('touchstart', e => touchStartX = e.touches[0].clientX);
+    region.addEventListener('touchend', e => {
+      const delta = e.changedTouches[0].clientX - touchStartX;
+      if (delta < -50) next();
+      if (delta > 50) prev();
+    });
+
+    // Initialize
+    updateCarousel();
+  </script>
+</body>
+</html>
